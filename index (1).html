@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiceConnect — Trusted Local Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Service<span class="logo-accent">Connect</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#testimonials" class="nav-link">Testimonials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#booking" class="nav-cta-btn">Book Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge fade-in">🏆 #1 Local Service Platform</div>
+        <h1 class="hero-headline fade-in">Find Trusted Local<br/><span class="headline-accent">Services</span> in One Place</h1>
+        <p class="hero-sub fade-in">Clinics, Lawyers, Consultants, Salons & Repair — book verified professionals near you in seconds.</p>
+        <div class="hero-search fade-in">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="heroSearch" placeholder="Search services, clinics, salons…" class="search-input" />
+            <button class="search-btn" onclick="handleSearch()">Search</button>
+          </div>
+        </div>
+        <div class="hero-actions fade-in">
+          <a href="#booking" class="btn-primary">📅 Book a Service</a>
+          <a href="tel:+18001234567" class="btn-secondary">📞 Call Now</a>
+        </div>
+        <div class="hero-stats fade-in">
+          <div class="stat"><span class="stat-num">5,000+</span><span class="stat-label">Verified Pros</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Happy Clients</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Avg Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <div class="hero-card-stack">
+          <div class="float-card card-a">
+            <span class="fc-icon">🏥</span>
+            <div><strong>City Clinic</strong><br/><small>⭐ 4.9 · Open Now</small></div>
+          </div>
+          <div class="float-card card-b">
+            <span class="fc-icon">⚖️</span>
+            <div><strong>Legal Pros</strong><br/><small>⭐ 4.8 · Available</small></div>
+          </div>
+          <div class="float-card card-c">
+            <span class="fc-icon">✂️</span>
+            <div><strong>Glam Studio</strong><br/><small>⭐ 5.0 · Top Rated</small></div>
+          </div>
+          <div class="hero-main-img">
+            <div class="img-placeholder">
+              <div class="img-grid">
+                <div class="ig-cell" style="background:#2563EB22;">🏥</div>
+                <div class="ig-cell" style="background:#10B98122;">⚖️</div>
+                <div class="ig-cell" style="background:#F59E0B22;">💼</div>
+                <div class="ig-cell" style="background:#EF444422;">✂️</div>
+                <div class="ig-cell" style="background:#8B5CF622;">🔧</div>
+                <div class="ig-cell" style="background:#06B6D422;">🏆</div>
+              </div>
+              <p class="img-label">500+ Services Available</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES SECTION ===== -->
+  <section class="categories" id="categories">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Browse By Category</span>
+        <h2 class="section-title">What Are You Looking For?</h2>
+        <p class="section-sub">Click any category to explore top-rated local professionals</p>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card reveal" data-category="clinic" onclick="filterServices('clinic')">
+          <div class="cat-icon-wrap" style="background:linear-gradient(135deg,#EFF6FF,#BFDBFE)">
+            <span class="cat-icon">🏥</span>
+          </div>
+          <h3 class="cat-title">Clinic</h3>
+          <p class="cat-desc">GPs, specialists, dental, physiotherapy & more</p>
+          <span class="cat-count">120+ Providers</span>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card reveal" data-category="lawyer" onclick="filterServices('lawyer')">
+          <div class="cat-icon-wrap" style="background:linear-gradient(135deg,#ECFDF5,#A7F3D0)">
+            <span class="cat-icon">⚖️</span>
+          </div>
+          <h3 class="cat-title">Lawyer</h3>
+          <p class="cat-desc">Civil, criminal, family, corporate legal experts</p>
+          <span class="cat-count">80+ Attorneys</span>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card reveal" data-category="consultant" onclick="filterServices('consultant')">
+          <div class="cat-icon-wrap" style="background:linear-gradient(135deg,#FFFBEB,#FDE68A)">
+            <span class="cat-icon">💼</span>
+          </div>
+          <h3 class="cat-title">Consultant</h3>
+          <p class="cat-desc">Business, finance, HR, IT & strategy consultants</p>
+          <span class="cat-count">95+ Experts</span>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card reveal" data-category="salon" onclick="filterServices('salon')">
+          <div class="cat-icon-wrap" style="background:linear-gradient(135deg,#FFF1F2,#FECDD3)">
+            <span class="cat-icon">✂️</span>
+          </div>
+          <h3 class="cat-title">Salon</h3>
+          <p class="cat-desc">Hair, nails, beauty, spa & wellness services</p>
+          <span class="cat-count">200+ Studios</span>
+          <div class="cat-arrow">→</div>
+        </div>
+        <div class="cat-card reveal" data-category="repair" onclick="filterServices('repair')">
+          <div class="cat-icon-wrap" style="background:linear-gradient(135deg,#F5F3FF,#DDD6FE)">
+            <span class="cat-icon">🔧</span>
+          </div>
+          <h3 class="cat-title">Repair</h3>
+          <p class="cat-desc">Appliances, electronics, plumbing, electrical & more</p>
+          <span class="cat-count">150+ Technicians</span>
+          <div class="cat-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES LISTING ===== -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Top Rated</span>
+        <h2 class="section-title">Featured Services</h2>
+        <p class="section-sub">Hand-picked professionals with verified reviews</p>
+      </div>
+      <!-- Filter Tabs -->
+      <div class="filter-tabs reveal">
+        <button class="filter-tab active" onclick="filterServices('all')">All</button>
+        <button class="filter-tab" onclick="filterServices('clinic')">🏥 Clinic</button>
+        <button class="filter-tab" onclick="filterServices('lawyer')">⚖️ Lawyer</button>
+        <button class="filter-tab" onclick="filterServices('consultant')">💼 Consultant</button>
+        <button class="filter-tab" onclick="filterServices('salon')">✂️ Salon</button>
+        <button class="filter-tab" onclick="filterServices('repair')">🔧 Repair</button>
+      </div>
+      <!-- Service Cards Grid -->
+      <div class="services-grid" id="servicesGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about" id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img-wrap">
+            <div class="about-badge ab-1">✅ Verified Businesses</div>
+            <div class="about-badge ab-2">⚡ Instant Booking</div>
+            <div class="about-badge ab-3">🌟 Top Rated Only</div>
+            <div class="about-center">
+              <span style="font-size:4rem">🤝</span>
+              <p>Trusted Platform</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <span class="section-tag">About ServiceConnect</span>
+          <h2 class="section-title">Your All-in-One Local Service Marketplace</h2>
+          <p class="about-text">ServiceConnect bridges the gap between people who need help and trusted local professionals. Whether you're looking for a doctor, a lawyer, a beauty expert, or a repair technician — we have them all in one place.</p>
+          <div class="about-features">
+            <div class="af-item">
+              <span class="af-icon">🛡️</span>
+              <div><strong>Verified Businesses</strong><p>Every provider is background-checked and licensed</p></div>
+            </div>
+            <div class="af-item">
+              <span class="af-icon">⚡</span>
+              <div><strong>Fast Booking</strong><p>Book appointments in under 60 seconds, anytime</p></div>
+            </div>
+            <div class="af-item">
+              <span class="af-icon">💬</span>
+              <div><strong>Real Reviews</strong><p>Genuine ratings from verified customers only</p></div>
+            </div>
+            <div class="af-item">
+              <span class="af-icon">🔒</span>
+              <div><strong>Secure & Private</strong><p>Your data is encrypted and never shared</p></div>
+            </div>
+          </div>
+          <a href="#booking" class="btn-primary">Get Started Free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">What People Say</span>
+        <h2 class="section-title">Loved by Thousands</h2>
+        <p class="section-sub">Real stories from our community</p>
+      </div>
+      <div class="testimonial-slider-wrap reveal">
+        <div class="testimonial-slider" id="testimonialSlider">
+          <!-- Injected by JS -->
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevBtn" onclick="moveSlider(-1)">←</button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="nextBtn" onclick="moveSlider(1)">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING FORM ===== -->
+  <section class="booking" id="booking">
+    <div class="section-container">
+      <div class="booking-grid">
+        <div class="booking-info reveal">
+          <span class="section-tag">Book a Service</span>
+          <h2 class="section-title">Ready to Get Started?</h2>
+          <p>Fill out the form and one of our service experts will confirm your appointment within minutes.</p>
+          <div class="booking-perks">
+            <div class="perk">✅ Free to book, no hidden fees</div>
+            <div class="perk">⏱️ Confirmation in under 5 minutes</div>
+            <div class="perk">🔄 Easy rescheduling anytime</div>
+            <div class="perk">🌟 Satisfaction guaranteed</div>
+          </div>
+        </div>
+        <div class="booking-form-wrap reveal">
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name <span class="req">*</span></label>
+              <input type="text" id="name" name="name" placeholder="John Doe" />
+              <span class="field-error" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+              <span class="field-error" id="phoneError"></span>
+            </div>
+            <div class="form-group">
+              <label for="category">Service Category <span class="req">*</span></label>
+              <select id="category" name="category">
+                <option value="">Select a category</option>
+                <option value="clinic">🏥 Clinic</option>
+                <option value="lawyer">⚖️ Lawyer</option>
+                <option value="consultant">💼 Consultant</option>
+                <option value="salon">✂️ Salon</option>
+                <option value="repair">🔧 Repair</option>
+              </select>
+              <span class="field-error" id="categoryError"></span>
+            </div>
+            <div class="form-group">
+              <label for="date">Preferred Date <span class="req">*</span></label>
+              <input type="date" id="date" name="date" />
+              <span class="field-error" id="dateError"></span>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="3" placeholder="Tell us about your needs…"></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full">📅 Confirm Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Contact Us</span>
+        <h2 class="section-title">We're Here to Help</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="ci-item">
+            <span class="ci-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <p><a href="tel:+18001234567">+1 (800) 123-4567</a></p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <span class="ci-icon">📧</span>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:hello@serviceconnect.com">hello@serviceconnect.com</a></p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <span class="ci-icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <p>123 Service Ave, Suite 400<br/>New York, NY 10001</p>
+            </div>
+          </div>
+          <a href="https://wa.me/18001234567" class="whatsapp-btn" target="_blank">
+            <span>💬</span> Chat on WhatsApp
+          </a>
+        </div>
+        <div class="map-placeholder reveal">
+          <div class="map-inner">
+            <span style="font-size:3rem">🗺️</span>
+            <p>Google Maps</p>
+            <small>123 Service Ave, New York, NY</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Service<span class="logo-accent">Connect</span></span>
+          <p>Your all-in-one platform for trusted local services — clinics, lawyers, consultants, salons & repair.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook">f</a>
+            <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-icon" aria-label="Instagram">ig</a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Clinics</a></li>
+            <li><a href="#services">Lawyers</a></li>
+            <li><a href="#services">Consultants</a></li>
+            <li><a href="#services">Salons</a></li>
+            <li><a href="#services">Repair</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 ServiceConnect. All rights reserved. Built with ❤️ for local communities.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SUCCESS POPUP ===== -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup">
+      <div class="popup-icon">🎉</div>
+      <h3>Booking Confirmed!</h3>
+      <p>Thank you! Our team will call you within 5 minutes to confirm your appointment.</p>
+      <button class="btn-primary" onclick="closePopup()">Great, Thanks!</button>
+    </div>
+  </div>
+
+  <!-- Scroll To Top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
